@@ -1,0 +1,1475 @@
+[
+  {
+    "name": "ข้าวกะเพราหมูสับ",
+    "category": "ข้าวจานเดียว",
+    "selling_price": 55,
+    "recipe": {
+      "name": "สูตรข้าวกะเพราหมูสับ 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "ข้าวสวย",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 200
+        },
+        {
+          "ingredient": {
+            "name": "หมูสับ",
+            "purchase_quantity": 1000,
+            "purchase_price": 145,
+            "unit": "กรัม"
+          },
+          "quantity_used": 120
+        },
+        {
+          "ingredient": {
+            "name": "ใบกะเพรา",
+            "purchase_quantity": 100,
+            "purchase_price": 20,
+            "unit": "กรัม"
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "กระเทียม",
+            "purchase_quantity": 1000,
+            "purchase_price": 85,
+            "unit": "กรัม"
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "พริกสด",
+            "purchase_quantity": 500,
+            "purchase_price": 70,
+            "unit": "กรัม"
+          },
+          "quantity_used": 8
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันหอย",
+            "purchase_quantity": 1000,
+            "purchase_price": 65,
+            "unit": "มล."
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "น้ำปลา",
+            "purchase_quantity": 700,
+            "purchase_price": 35,
+            "unit": "มล."
+          },
+          "quantity_used": 5
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 5
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 3
+        }
+      ]
+    }
+  },
+  {
+    "name": "ข้าวกะเพราไก่",
+    "category": "ข้าวจานเดียว",
+    "selling_price": 50,
+    "recipe": {
+      "name": "สูตรข้าวกะเพราไก่ 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "ข้าวสวย",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 200
+        },
+        {
+          "ingredient": {
+            "name": "เนื้อไก่",
+            "purchase_quantity": 1000,
+            "purchase_price": 95,
+            "unit": "กรัม"
+          },
+          "quantity_used": 130
+        },
+        {
+          "ingredient": {
+            "name": "ใบกะเพรา",
+            "purchase_quantity": 100,
+            "purchase_price": 20,
+            "unit": "กรัม"
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "กระเทียม",
+            "purchase_quantity": 1000,
+            "purchase_price": 85,
+            "unit": "กรัม"
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "พริกสด",
+            "purchase_quantity": 500,
+            "purchase_price": 70,
+            "unit": "กรัม"
+          },
+          "quantity_used": 8
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันหอย",
+            "purchase_quantity": 1000,
+            "purchase_price": 65,
+            "unit": "มล."
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "น้ำปลา",
+            "purchase_quantity": 700,
+            "purchase_price": 35,
+            "unit": "มล."
+          },
+          "quantity_used": 5
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 5
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 3
+        }
+      ]
+    }
+  },
+  {
+    "name": "ข้าวหมูกระเทียม",
+    "category": "ข้าวจานเดียว",
+    "selling_price": 55,
+    "recipe": {
+      "name": "สูตรข้าวหมูกระเทียม 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "ข้าวสวย",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 200
+        },
+        {
+          "ingredient": {
+            "name": "หมูสไลซ์",
+            "purchase_quantity": 1000,
+            "purchase_price": 155,
+            "unit": "กรัม"
+          },
+          "quantity_used": 130
+        },
+        {
+          "ingredient": {
+            "name": "กระเทียม",
+            "purchase_quantity": 1000,
+            "purchase_price": 85,
+            "unit": "กรัม"
+          },
+          "quantity_used": 18
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันหอย",
+            "purchase_quantity": 1000,
+            "purchase_price": 65,
+            "unit": "มล."
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 7
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 3
+        },
+        {
+          "ingredient": {
+            "name": "พริกไทย",
+            "purchase_quantity": 100,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "ข้าวไก่กระเทียม",
+    "category": "ข้าวจานเดียว",
+    "selling_price": 50,
+    "recipe": {
+      "name": "สูตรข้าวไก่กระเทียม 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "ข้าวสวย",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 200
+        },
+        {
+          "ingredient": {
+            "name": "เนื้อไก่",
+            "purchase_quantity": 1000,
+            "purchase_price": 95,
+            "unit": "กรัม"
+          },
+          "quantity_used": 140
+        },
+        {
+          "ingredient": {
+            "name": "กระเทียม",
+            "purchase_quantity": 1000,
+            "purchase_price": 85,
+            "unit": "กรัม"
+          },
+          "quantity_used": 18
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันหอย",
+            "purchase_quantity": 1000,
+            "purchase_price": 65,
+            "unit": "มล."
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 7
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 3
+        },
+        {
+          "ingredient": {
+            "name": "พริกไทย",
+            "purchase_quantity": 100,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "ข้าวผัดหมู",
+    "category": "ข้าวจานเดียว",
+    "selling_price": 55,
+    "recipe": {
+      "name": "สูตรข้าวผัดหมู 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "ข้าวสวย",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 230
+        },
+        {
+          "ingredient": {
+            "name": "หมูสไลซ์",
+            "purchase_quantity": 1000,
+            "purchase_price": 155,
+            "unit": "กรัม"
+          },
+          "quantity_used": 90
+        },
+        {
+          "ingredient": {
+            "name": "ไข่ไก่",
+            "purchase_quantity": 30,
+            "purchase_price": 135,
+            "unit": "ฟอง"
+          },
+          "quantity_used": 1
+        },
+        {
+          "ingredient": {
+            "name": "หัวหอมใหญ่",
+            "purchase_quantity": 1000,
+            "purchase_price": 38,
+            "unit": "กรัม"
+          },
+          "quantity_used": 25
+        },
+        {
+          "ingredient": {
+            "name": "แครอท",
+            "purchase_quantity": 1000,
+            "purchase_price": 35,
+            "unit": "กรัม"
+          },
+          "quantity_used": 20
+        },
+        {
+          "ingredient": {
+            "name": "ต้นหอม",
+            "purchase_quantity": 300,
+            "purchase_price": 25,
+            "unit": "กรัม"
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 18
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 8
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 3
+        },
+        {
+          "ingredient": {
+            "name": "พริกไทย",
+            "purchase_quantity": 100,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "ข้าวผัดกุ้ง",
+    "category": "ข้าวจานเดียว",
+    "selling_price": 65,
+    "recipe": {
+      "name": "สูตรข้าวผัดกุ้ง 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "ข้าวสวย",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 230
+        },
+        {
+          "ingredient": {
+            "name": "กุ้ง",
+            "purchase_quantity": 1000,
+            "purchase_price": 240,
+            "unit": "กรัม"
+          },
+          "quantity_used": 90
+        },
+        {
+          "ingredient": {
+            "name": "ไข่ไก่",
+            "purchase_quantity": 30,
+            "purchase_price": 135,
+            "unit": "ฟอง"
+          },
+          "quantity_used": 1
+        },
+        {
+          "ingredient": {
+            "name": "หัวหอมใหญ่",
+            "purchase_quantity": 1000,
+            "purchase_price": 38,
+            "unit": "กรัม"
+          },
+          "quantity_used": 25
+        },
+        {
+          "ingredient": {
+            "name": "แครอท",
+            "purchase_quantity": 1000,
+            "purchase_price": 35,
+            "unit": "กรัม"
+          },
+          "quantity_used": 20
+        },
+        {
+          "ingredient": {
+            "name": "ต้นหอม",
+            "purchase_quantity": 300,
+            "purchase_price": 25,
+            "unit": "กรัม"
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 18
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 8
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 3
+        },
+        {
+          "ingredient": {
+            "name": "พริกไทย",
+            "purchase_quantity": 100,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "ราดหน้าหมู",
+    "category": "เมนูเส้น",
+    "selling_price": 60,
+    "recipe": {
+      "name": "สูตรราดหน้าหมู 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "เส้นใหญ่",
+            "purchase_quantity": 1000,
+            "purchase_price": 42,
+            "unit": "กรัม"
+          },
+          "quantity_used": 220
+        },
+        {
+          "ingredient": {
+            "name": "หมูสไลซ์",
+            "purchase_quantity": 1000,
+            "purchase_price": 155,
+            "unit": "กรัม"
+          },
+          "quantity_used": 110
+        },
+        {
+          "ingredient": {
+            "name": "คะน้า",
+            "purchase_quantity": 1000,
+            "purchase_price": 50,
+            "unit": "กรัม"
+          },
+          "quantity_used": 80
+        },
+        {
+          "ingredient": {
+            "name": "ข้าวโพดอ่อน",
+            "purchase_quantity": 1000,
+            "purchase_price": 70,
+            "unit": "กรัม"
+          },
+          "quantity_used": 30
+        },
+        {
+          "ingredient": {
+            "name": "น้ำซุป",
+            "purchase_quantity": 1000,
+            "purchase_price": 35,
+            "unit": "มล."
+          },
+          "quantity_used": 250
+        },
+        {
+          "ingredient": {
+            "name": "แป้งมัน",
+            "purchase_quantity": 1000,
+            "purchase_price": 42,
+            "unit": "กรัม"
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันหอย",
+            "purchase_quantity": 1000,
+            "purchase_price": 65,
+            "unit": "มล."
+          },
+          "quantity_used": 12
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 8
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วดำ",
+            "purchase_quantity": 700,
+            "purchase_price": 38,
+            "unit": "มล."
+          },
+          "quantity_used": 4
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 4
+        },
+        {
+          "ingredient": {
+            "name": "พริกไทย",
+            "purchase_quantity": 100,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "ผัดซีอิ๊วหมู",
+    "category": "เมนูเส้น",
+    "selling_price": 55,
+    "recipe": {
+      "name": "สูตรผัดซีอิ๊วหมู 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "เส้นใหญ่",
+            "purchase_quantity": 1000,
+            "purchase_price": 42,
+            "unit": "กรัม"
+          },
+          "quantity_used": 220
+        },
+        {
+          "ingredient": {
+            "name": "หมูสไลซ์",
+            "purchase_quantity": 1000,
+            "purchase_price": 155,
+            "unit": "กรัม"
+          },
+          "quantity_used": 100
+        },
+        {
+          "ingredient": {
+            "name": "ไข่ไก่",
+            "purchase_quantity": 30,
+            "purchase_price": 135,
+            "unit": "ฟอง"
+          },
+          "quantity_used": 1
+        },
+        {
+          "ingredient": {
+            "name": "คะน้า",
+            "purchase_quantity": 1000,
+            "purchase_price": 50,
+            "unit": "กรัม"
+          },
+          "quantity_used": 70
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันหอย",
+            "purchase_quantity": 1000,
+            "purchase_price": 65,
+            "unit": "มล."
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 7
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วดำ",
+            "purchase_quantity": 700,
+            "purchase_price": 38,
+            "unit": "มล."
+          },
+          "quantity_used": 6
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 4
+        },
+        {
+          "ingredient": {
+            "name": "พริกไทย",
+            "purchase_quantity": 100,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "ผัดขี้เมาทะเล",
+    "category": "เมนูเส้น",
+    "selling_price": 75,
+    "recipe": {
+      "name": "สูตรผัดขี้เมาทะเล 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "เส้นใหญ่",
+            "purchase_quantity": 1000,
+            "purchase_price": 42,
+            "unit": "กรัม"
+          },
+          "quantity_used": 220
+        },
+        {
+          "ingredient": {
+            "name": "กุ้ง",
+            "purchase_quantity": 1000,
+            "purchase_price": 240,
+            "unit": "กรัม"
+          },
+          "quantity_used": 70
+        },
+        {
+          "ingredient": {
+            "name": "ปลาหมึก",
+            "purchase_quantity": 1000,
+            "purchase_price": 180,
+            "unit": "กรัม"
+          },
+          "quantity_used": 70
+        },
+        {
+          "ingredient": {
+            "name": "ใบกะเพรา",
+            "purchase_quantity": 100,
+            "purchase_price": 20,
+            "unit": "กรัม"
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "กระเทียม",
+            "purchase_quantity": 1000,
+            "purchase_price": 85,
+            "unit": "กรัม"
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "พริกสด",
+            "purchase_quantity": 500,
+            "purchase_price": 70,
+            "unit": "กรัม"
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "ข้าวโพดอ่อน",
+            "purchase_quantity": 1000,
+            "purchase_price": 70,
+            "unit": "กรัม"
+          },
+          "quantity_used": 25
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันหอย",
+            "purchase_quantity": 1000,
+            "purchase_price": 65,
+            "unit": "มล."
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "น้ำปลา",
+            "purchase_quantity": 700,
+            "purchase_price": 35,
+            "unit": "มล."
+          },
+          "quantity_used": 5
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 5
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 3
+        }
+      ]
+    }
+  },
+  {
+    "name": "ข้าวไก่คั่วพริกเกลือ",
+    "category": "ข้าวจานเดียว",
+    "selling_price": 60,
+    "recipe": {
+      "name": "สูตรข้าวไก่คั่วพริกเกลือ 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "ข้าวสวย",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 200
+        },
+        {
+          "ingredient": {
+            "name": "เนื้อไก่",
+            "purchase_quantity": 1000,
+            "purchase_price": 95,
+            "unit": "กรัม"
+          },
+          "quantity_used": 160
+        },
+        {
+          "ingredient": {
+            "name": "กระเทียม",
+            "purchase_quantity": 1000,
+            "purchase_price": 85,
+            "unit": "กรัม"
+          },
+          "quantity_used": 20
+        },
+        {
+          "ingredient": {
+            "name": "พริกสด",
+            "purchase_quantity": 500,
+            "purchase_price": 70,
+            "unit": "กรัม"
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "ต้นหอม",
+            "purchase_quantity": 300,
+            "purchase_price": 25,
+            "unit": "กรัม"
+          },
+          "quantity_used": 12
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 20
+        },
+        {
+          "ingredient": {
+            "name": "น้ำปลา",
+            "purchase_quantity": 700,
+            "purchase_price": 35,
+            "unit": "มล."
+          },
+          "quantity_used": 5
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 5
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 2
+        },
+        {
+          "ingredient": {
+            "name": "พริกไทย",
+            "purchase_quantity": 100,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "ข้าวหมูผัดพริกแกง",
+    "category": "ข้าวจานเดียว",
+    "selling_price": 60,
+    "recipe": {
+      "name": "สูตรข้าวหมูผัดพริกแกง 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "ข้าวสวย",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 200
+        },
+        {
+          "ingredient": {
+            "name": "หมูสไลซ์",
+            "purchase_quantity": 1000,
+            "purchase_price": 155,
+            "unit": "กรัม"
+          },
+          "quantity_used": 130
+        },
+        {
+          "ingredient": {
+            "name": "พริกแกงแดง",
+            "purchase_quantity": 500,
+            "purchase_price": 55,
+            "unit": "กรัม"
+          },
+          "quantity_used": 25
+        },
+        {
+          "ingredient": {
+            "name": "ถั่วฝักยาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 55,
+            "unit": "กรัม"
+          },
+          "quantity_used": 50
+        },
+        {
+          "ingredient": {
+            "name": "ใบมะกรูด",
+            "purchase_quantity": 100,
+            "purchase_price": 25,
+            "unit": "กรัม"
+          },
+          "quantity_used": 3
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "น้ำปลา",
+            "purchase_quantity": 700,
+            "purchase_price": 35,
+            "unit": "มล."
+          },
+          "quantity_used": 6
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 5
+        }
+      ]
+    }
+  },
+  {
+    "name": "ข้าวทะเลผัดผงกะหรี่",
+    "category": "ข้าวจานเดียว",
+    "selling_price": 85,
+    "recipe": {
+      "name": "สูตรข้าวทะเลผัดผงกะหรี่ 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "ข้าวสวย",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 200
+        },
+        {
+          "ingredient": {
+            "name": "กุ้ง",
+            "purchase_quantity": 1000,
+            "purchase_price": 240,
+            "unit": "กรัม"
+          },
+          "quantity_used": 80
+        },
+        {
+          "ingredient": {
+            "name": "ปลาหมึก",
+            "purchase_quantity": 1000,
+            "purchase_price": 180,
+            "unit": "กรัม"
+          },
+          "quantity_used": 80
+        },
+        {
+          "ingredient": {
+            "name": "ไข่ไก่",
+            "purchase_quantity": 30,
+            "purchase_price": 135,
+            "unit": "ฟอง"
+          },
+          "quantity_used": 1
+        },
+        {
+          "ingredient": {
+            "name": "ผงกะหรี่",
+            "purchase_quantity": 500,
+            "purchase_price": 80,
+            "unit": "กรัม"
+          },
+          "quantity_used": 8
+        },
+        {
+          "ingredient": {
+            "name": "นมข้นจืด",
+            "purchase_quantity": 1000,
+            "purchase_price": 62,
+            "unit": "มล."
+          },
+          "quantity_used": 40
+        },
+        {
+          "ingredient": {
+            "name": "หัวหอมใหญ่",
+            "purchase_quantity": 1000,
+            "purchase_price": 38,
+            "unit": "กรัม"
+          },
+          "quantity_used": 40
+        },
+        {
+          "ingredient": {
+            "name": "ขึ้นฉ่าย",
+            "purchase_quantity": 300,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันหอย",
+            "purchase_quantity": 1000,
+            "purchase_price": 65,
+            "unit": "มล."
+          },
+          "quantity_used": 10
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 5
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 4
+        }
+      ]
+    }
+  },
+  {
+    "name": "ต้มยำกุ้ง",
+    "category": "ต้มและแกง",
+    "selling_price": 99,
+    "recipe": {
+      "name": "สูตรต้มยำกุ้ง 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "กุ้ง",
+            "purchase_quantity": 1000,
+            "purchase_price": 240,
+            "unit": "กรัม"
+          },
+          "quantity_used": 150
+        },
+        {
+          "ingredient": {
+            "name": "เห็ดฟาง",
+            "purchase_quantity": 1000,
+            "purchase_price": 85,
+            "unit": "กรัม"
+          },
+          "quantity_used": 80
+        },
+        {
+          "ingredient": {
+            "name": "น้ำซุป",
+            "purchase_quantity": 1000,
+            "purchase_price": 35,
+            "unit": "มล."
+          },
+          "quantity_used": 400
+        },
+        {
+          "ingredient": {
+            "name": "ตะไคร้",
+            "purchase_quantity": 500,
+            "purchase_price": 35,
+            "unit": "กรัม"
+          },
+          "quantity_used": 20
+        },
+        {
+          "ingredient": {
+            "name": "ข่า",
+            "purchase_quantity": 500,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 15
+        },
+        {
+          "ingredient": {
+            "name": "ใบมะกรูด",
+            "purchase_quantity": 100,
+            "purchase_price": 25,
+            "unit": "กรัม"
+          },
+          "quantity_used": 4
+        },
+        {
+          "ingredient": {
+            "name": "พริกสด",
+            "purchase_quantity": 500,
+            "purchase_price": 70,
+            "unit": "กรัม"
+          },
+          "quantity_used": 8
+        },
+        {
+          "ingredient": {
+            "name": "น้ำปลา",
+            "purchase_quantity": 700,
+            "purchase_price": 35,
+            "unit": "มล."
+          },
+          "quantity_used": 12
+        },
+        {
+          "ingredient": {
+            "name": "มะนาว",
+            "purchase_quantity": 20,
+            "purchase_price": 60,
+            "unit": "ลูก"
+          },
+          "quantity_used": 1
+        },
+        {
+          "ingredient": {
+            "name": "น้ำพริกเผา",
+            "purchase_quantity": 500,
+            "purchase_price": 95,
+            "unit": "กรัม"
+          },
+          "quantity_used": 12
+        }
+      ]
+    }
+  },
+  {
+    "name": "ข้าวแกงเขียวหวานไก่",
+    "category": "ข้าวจานเดียว",
+    "selling_price": 70,
+    "recipe": {
+      "name": "สูตรข้าวแกงเขียวหวานไก่ 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "ข้าวสวย",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 200
+        },
+        {
+          "ingredient": {
+            "name": "เนื้อไก่",
+            "purchase_quantity": 1000,
+            "purchase_price": 95,
+            "unit": "กรัม"
+          },
+          "quantity_used": 140
+        },
+        {
+          "ingredient": {
+            "name": "กะทิ",
+            "purchase_quantity": 1000,
+            "purchase_price": 75,
+            "unit": "มล."
+          },
+          "quantity_used": 180
+        },
+        {
+          "ingredient": {
+            "name": "พริกแกงเขียวหวาน",
+            "purchase_quantity": 500,
+            "purchase_price": 65,
+            "unit": "กรัม"
+          },
+          "quantity_used": 25
+        },
+        {
+          "ingredient": {
+            "name": "มะเขือเปราะ",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 80
+        },
+        {
+          "ingredient": {
+            "name": "ใบโหระพา",
+            "purchase_quantity": 100,
+            "purchase_price": 18,
+            "unit": "กรัม"
+          },
+          "quantity_used": 12
+        },
+        {
+          "ingredient": {
+            "name": "ใบมะกรูด",
+            "purchase_quantity": 100,
+            "purchase_price": 25,
+            "unit": "กรัม"
+          },
+          "quantity_used": 3
+        },
+        {
+          "ingredient": {
+            "name": "น้ำปลา",
+            "purchase_quantity": 700,
+            "purchase_price": 35,
+            "unit": "มล."
+          },
+          "quantity_used": 7
+        },
+        {
+          "ingredient": {
+            "name": "น้ำตาล",
+            "purchase_quantity": 1000,
+            "purchase_price": 30,
+            "unit": "กรัม"
+          },
+          "quantity_used": 6
+        }
+      ]
+    }
+  },
+  {
+    "name": "ข้าวไข่เจียวหมูสับ",
+    "category": "ข้าวจานเดียว",
+    "selling_price": 50,
+    "recipe": {
+      "name": "สูตรข้าวไข่เจียวหมูสับ 1 จาน",
+      "items": [
+        {
+          "ingredient": {
+            "name": "ข้าวสวย",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 200
+        },
+        {
+          "ingredient": {
+            "name": "ไข่ไก่",
+            "purchase_quantity": 30,
+            "purchase_price": 135,
+            "unit": "ฟอง"
+          },
+          "quantity_used": 2
+        },
+        {
+          "ingredient": {
+            "name": "หมูสับ",
+            "purchase_quantity": 1000,
+            "purchase_price": 145,
+            "unit": "กรัม"
+          },
+          "quantity_used": 60
+        },
+        {
+          "ingredient": {
+            "name": "ต้นหอม",
+            "purchase_quantity": 300,
+            "purchase_price": 25,
+            "unit": "กรัม"
+          },
+          "quantity_used": 8
+        },
+        {
+          "ingredient": {
+            "name": "น้ำมันพืช",
+            "purchase_quantity": 1000,
+            "purchase_price": 58,
+            "unit": "มล."
+          },
+          "quantity_used": 35
+        },
+        {
+          "ingredient": {
+            "name": "น้ำปลา",
+            "purchase_quantity": 700,
+            "purchase_price": 35,
+            "unit": "มล."
+          },
+          "quantity_used": 5
+        },
+        {
+          "ingredient": {
+            "name": "ซีอิ๊วขาว",
+            "purchase_quantity": 1000,
+            "purchase_price": 45,
+            "unit": "มล."
+          },
+          "quantity_used": 3
+        },
+        {
+          "ingredient": {
+            "name": "พริกไทย",
+            "purchase_quantity": 100,
+            "purchase_price": 45,
+            "unit": "กรัม"
+          },
+          "quantity_used": 1
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,202 @@
+{
+  "ข้าวสวย": {
+    "purchase_quantity": 1000,
+    "purchase_price": 45,
+    "unit": "กรัม"
+  },
+  "หมูสับ": {
+    "purchase_quantity": 1000,
+    "purchase_price": 145,
+    "unit": "กรัม"
+  },
+  "หมูสไลซ์": {
+    "purchase_quantity": 1000,
+    "purchase_price": 155,
+    "unit": "กรัม"
+  },
+  "เนื้อไก่": {
+    "purchase_quantity": 1000,
+    "purchase_price": 95,
+    "unit": "กรัม"
+  },
+  "กุ้ง": {
+    "purchase_quantity": 1000,
+    "purchase_price": 240,
+    "unit": "กรัม"
+  },
+  "ปลาหมึก": {
+    "purchase_quantity": 1000,
+    "purchase_price": 180,
+    "unit": "กรัม"
+  },
+  "ไข่ไก่": {
+    "purchase_quantity": 30,
+    "purchase_price": 135,
+    "unit": "ฟอง"
+  },
+  "ใบกะเพรา": {
+    "purchase_quantity": 100,
+    "purchase_price": 20,
+    "unit": "กรัม"
+  },
+  "กระเทียม": {
+    "purchase_quantity": 1000,
+    "purchase_price": 85,
+    "unit": "กรัม"
+  },
+  "พริกสด": {
+    "purchase_quantity": 500,
+    "purchase_price": 70,
+    "unit": "กรัม"
+  },
+  "น้ำมันพืช": {
+    "purchase_quantity": 1000,
+    "purchase_price": 58,
+    "unit": "มล."
+  },
+  "น้ำมันหอย": {
+    "purchase_quantity": 1000,
+    "purchase_price": 65,
+    "unit": "มล."
+  },
+  "น้ำปลา": {
+    "purchase_quantity": 700,
+    "purchase_price": 35,
+    "unit": "มล."
+  },
+  "ซีอิ๊วขาว": {
+    "purchase_quantity": 1000,
+    "purchase_price": 45,
+    "unit": "มล."
+  },
+  "ซีอิ๊วดำ": {
+    "purchase_quantity": 700,
+    "purchase_price": 38,
+    "unit": "มล."
+  },
+  "น้ำตาล": {
+    "purchase_quantity": 1000,
+    "purchase_price": 30,
+    "unit": "กรัม"
+  },
+  "หัวหอมใหญ่": {
+    "purchase_quantity": 1000,
+    "purchase_price": 38,
+    "unit": "กรัม"
+  },
+  "แครอท": {
+    "purchase_quantity": 1000,
+    "purchase_price": 35,
+    "unit": "กรัม"
+  },
+  "ต้นหอม": {
+    "purchase_quantity": 300,
+    "purchase_price": 25,
+    "unit": "กรัม"
+  },
+  "คะน้า": {
+    "purchase_quantity": 1000,
+    "purchase_price": 50,
+    "unit": "กรัม"
+  },
+  "เส้นใหญ่": {
+    "purchase_quantity": 1000,
+    "purchase_price": 42,
+    "unit": "กรัม"
+  },
+  "แป้งมัน": {
+    "purchase_quantity": 1000,
+    "purchase_price": 42,
+    "unit": "กรัม"
+  },
+  "น้ำซุป": {
+    "purchase_quantity": 1000,
+    "purchase_price": 35,
+    "unit": "มล."
+  },
+  "ข้าวโพดอ่อน": {
+    "purchase_quantity": 1000,
+    "purchase_price": 70,
+    "unit": "กรัม"
+  },
+  "พริกไทย": {
+    "purchase_quantity": 100,
+    "purchase_price": 45,
+    "unit": "กรัม"
+  },
+  "พริกแกงแดง": {
+    "purchase_quantity": 500,
+    "purchase_price": 55,
+    "unit": "กรัม"
+  },
+  "ถั่วฝักยาว": {
+    "purchase_quantity": 1000,
+    "purchase_price": 55,
+    "unit": "กรัม"
+  },
+  "ใบมะกรูด": {
+    "purchase_quantity": 100,
+    "purchase_price": 25,
+    "unit": "กรัม"
+  },
+  "ผงกะหรี่": {
+    "purchase_quantity": 500,
+    "purchase_price": 80,
+    "unit": "กรัม"
+  },
+  "นมข้นจืด": {
+    "purchase_quantity": 1000,
+    "purchase_price": 62,
+    "unit": "มล."
+  },
+  "ขึ้นฉ่าย": {
+    "purchase_quantity": 300,
+    "purchase_price": 30,
+    "unit": "กรัม"
+  },
+  "ตะไคร้": {
+    "purchase_quantity": 500,
+    "purchase_price": 35,
+    "unit": "กรัม"
+  },
+  "ข่า": {
+    "purchase_quantity": 500,
+    "purchase_price": 45,
+    "unit": "กรัม"
+  },
+  "มะนาว": {
+    "purchase_quantity": 20,
+    "purchase_price": 60,
+    "unit": "ลูก"
+  },
+  "เห็ดฟาง": {
+    "purchase_quantity": 1000,
+    "purchase_price": 85,
+    "unit": "กรัม"
+  },
+  "น้ำพริกเผา": {
+    "purchase_quantity": 500,
+    "purchase_price": 95,
+    "unit": "กรัม"
+  },
+  "กะทิ": {
+    "purchase_quantity": 1000,
+    "purchase_price": 75,
+    "unit": "มล."
+  },
+  "พริกแกงเขียวหวาน": {
+    "purchase_quantity": 500,
+    "purchase_price": 65,
+    "unit": "กรัม"
+  },
+  "มะเขือเปราะ": {
+    "purchase_quantity": 1000,
+    "purchase_price": 45,
+    "unit": "กรัม"
+  },
+  "ใบโหระพา": {
+    "purchase_quantity": 100,
+    "purchase_price": 18,
+    "unit": "กรัม"
+  }
+}
