@@ -1,170 +1,249 @@
-const state = { data: null, foods: [] };
+const state = {
+  data: null,
+  foods: [],
+};
 
-const money = new Intl.NumberFormat("th-TH", {
+const currencyFormatter = new Intl.NumberFormat("th-TH", {
   style: "currency",
   currency: "THB",
   minimumFractionDigits: 2,
 });
 
-const number = new Intl.NumberFormat("th-TH", { maximumFractionDigits: 2 });
+const numberFormatter = new Intl.NumberFormat("th-TH", {
+  maximumFractionDigits: 2,
+});
 
-function foodIcon(food) {
-  const name = food.name;
-  if (name.includes("ต้มยำ") || name.includes("แกง")) return "🍲";
-  if (name.includes("เส้น") || name.includes("ราดหน้า") || name.includes("ซีอิ๊ว")) return "🍜";
-  if (name.includes("กุ้ง") || name.includes("ทะเล") || name.includes("ปลาหมึก")) return "🦐";
-  if (name.includes("ไก่")) return "🍗";
-  if (name.includes("หมู")) return "🥩";
-  if (name.includes("ไข่")) return "🍳";
-  return "🍛";
+const elements = {};
+
+function getElement(id) {
+  if (!elements[id]) {
+    elements[id] = document.getElementById(id);
+  }
+  return elements[id];
 }
 
-function setText(id, text) {
-  document.getElementById(id).textContent = text;
+function safeText(value, fallback = "-") {
+  if (value === null || value === undefined || value === "") return fallback;
+  return String(value);
 }
 
-function renderSummary(summary) {
-  setText("menu-count", number.format(summary.menu_count));
-  setText("average-cost", money.format(summary.average_cost));
-  setText("average-sales", money.format(summary.average_sales));
-  setText("total-profit", money.format(summary.total_profit));
-  setText("hero-cost", money.format(summary.average_cost));
-  setText("hero-profit", money.format(summary.average_profit));
+function numeric(value) {
+  const result = Number(value);
+  return Number.isFinite(result) ? result : 0;
 }
 
-function setupCategories(categories) {
-  const select = document.getElementById("category-filter");
+function formatMoney(value) {
+  return currencyFormatter.format(numeric(value));
+}
+
+function formatNumber(value) {
+  return numberFormatter.format(numeric(value));
+}
+
+function setText(id, value) {
+  getElement(id).textContent = safeText(value);
+}
+
+function createNode(tagName, className, text) {
+  const node = document.createElement(tagName);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = safeText(text);
+  return node;
+}
+
+function renderSummary(summary = {}) {
+  setText("menu-count", formatNumber(summary.menu_count));
+  setText("average-cost", formatMoney(summary.average_cost));
+  setText("average-sales", formatMoney(summary.average_sales));
+  setText("total-profit", formatMoney(summary.total_profit));
+}
+
+function setupCategories(categories = []) {
+  const select = getElement("category-filter");
+  const currentValue = select.value || "all";
+  select.replaceChildren();
+
+  const allOption = document.createElement("option");
+  allOption.value = "all";
+  allOption.textContent = "ทั้งหมด";
+  select.appendChild(allOption);
+
   categories.forEach((category) => {
     const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
+    option.value = safeText(category);
+    option.textContent = safeText(category);
     select.appendChild(option);
   });
+
+  select.value = [...select.options].some((option) => option.value === currentValue) ? currentValue : "all";
 }
 
-function filteredFoods() {
-  const query = document.getElementById("search-input").value.trim().toLocaleLowerCase("th");
-  const category = document.getElementById("category-filter").value;
-  const sort = document.getElementById("sort-select").value;
+function getFilteredFoods() {
+  const query = getElement("search-input").value.trim().toLocaleLowerCase("th");
+  const category = getElement("category-filter").value;
+  const sort = getElement("sort-select").value;
+  const foods = Array.isArray(state.data?.foods) ? state.data.foods : [];
 
-  const foods = state.data.foods.filter((food) => {
-    const matchesQuery = !query || `${food.name} ${food.category}`.toLocaleLowerCase("th").includes(query);
-    const matchesCategory = category === "all" || food.category === category;
+  const filtered = foods.filter((food) => {
+    const name = safeText(food?.name, "");
+    const foodCategory = safeText(food?.category, "");
+    const matchesQuery = !query || `${name} ${foodCategory}`.toLocaleLowerCase("th").includes(query);
+    const matchesCategory = category === "all" || foodCategory === category;
     return matchesQuery && matchesCategory;
   });
 
-  const sorted = [...foods];
-  if (sort === "profit-desc") sorted.sort((a, b) => b.profit - a.profit);
-  if (sort === "price-asc") sorted.sort((a, b) => a.selling_price - b.selling_price);
-  if (sort === "cost-asc") sorted.sort((a, b) => a.cost_price - b.cost_price);
-  if (sort === "name") sorted.sort((a, b) => a.name.localeCompare(b.name, "th"));
+  const sorted = [...filtered];
+  if (sort === "profit-desc") sorted.sort((a, b) => numeric(b?.profit) - numeric(a?.profit));
+  if (sort === "price-asc") sorted.sort((a, b) => numeric(a?.selling_price) - numeric(b?.selling_price));
+  if (sort === "cost-asc") sorted.sort((a, b) => numeric(a?.cost_price) - numeric(b?.cost_price));
+  if (sort === "name") sorted.sort((a, b) => safeText(a?.name, "").localeCompare(safeText(b?.name, ""), "th"));
   return sorted;
 }
 
-function cardTemplate(food, index) {
-  const margin = number.format(food.profit_margin_percent);
-  return `
-    <article class="food-card" tabindex="0" role="button" data-food-id="${food.id}" aria-label="ดูรายละเอียด ${food.name}">
-      <div class="food-visual">
-        <span class="food-rank">${String(index + 1).padStart(2, "0")}</span>
-        <span class="food-emoji">${foodIcon(food)}</span>
-      </div>
-      <div class="food-body">
-        <span class="category-pill">${food.category}</span>
-        <h3>${food.name}</h3>
-        <span class="recipe-count">${food.recipe.ingredients.length} วัตถุดิบ · กำไร ${margin}%</span>
-        <div class="price-row">
-          <div class="price-cell"><span>ต้นทุน</span><strong>${money.format(food.cost_price)}</strong></div>
-          <div class="price-cell"><span>ราคาขาย</span><strong>${money.format(food.selling_price)}</strong></div>
-          <div class="price-cell profit"><span>กำไร</span><strong>${money.format(food.profit)}</strong></div>
-        </div>
-        <div class="card-action"><span>ดูสูตรอาหาร</span><i>→</i></div>
-      </div>
-    </article>`;
+function createPriceCell(label, value, isProfit = false) {
+  const cell = createNode("div", isProfit ? "price-cell price-cell--profit" : "price-cell");
+  cell.append(createNode("span", "", label), createNode("strong", "", formatMoney(value)));
+  return cell;
+}
+
+function createFoodCard(food, index) {
+  const article = createNode("article", "food-card");
+  const foodId = numeric(food?.id);
+
+  const top = createNode("div", "food-card__top");
+  top.append(
+    createNode("span", "food-card__rank", String(index + 1).padStart(2, "0")),
+    createNode("span", "category-pill", food?.category),
+  );
+
+  const content = createNode("div", "food-card__content");
+  content.appendChild(createNode("h3", "", food?.name));
+
+  const ingredientCount = Array.isArray(food?.recipe?.ingredients) ? food.recipe.ingredients.length : 0;
+  const margin = `${formatNumber(food?.profit_margin_percent)}%`;
+  content.appendChild(createNode("p", "recipe-meta", `${ingredientCount} วัตถุดิบ · กำไร ${margin}`));
+
+  const priceRow = createNode("div", "price-row");
+  priceRow.append(
+    createPriceCell("ต้นทุน", food?.cost_price),
+    createPriceCell("ราคาขาย", food?.selling_price),
+    createPriceCell("กำไร", food?.profit, true),
+  );
+  content.appendChild(priceRow);
+
+  const footer = createNode("div", "food-card__footer");
+  const button = createNode("button", "detail-button", "ดูรายละเอียด");
+  button.type = "button";
+  button.addEventListener("click", () => openModal(foodId));
+  footer.appendChild(button);
+  content.appendChild(footer);
+
+  article.append(top, content);
+  return article;
 }
 
 function renderCards() {
-  state.foods = filteredFoods();
-  const grid = document.getElementById("menu-grid");
-  const empty = document.getElementById("empty-state");
-  setText("result-count", `${number.format(state.foods.length)} เมนู`);
+  state.foods = getFilteredFoods();
+  const grid = getElement("menu-grid");
+  const empty = getElement("empty-state");
+  setText("result-count", `${formatNumber(state.foods.length)} เมนู`);
+
+  grid.replaceChildren();
 
   if (!state.foods.length) {
-    grid.innerHTML = "";
     empty.hidden = false;
     return;
   }
 
   empty.hidden = true;
-  grid.innerHTML = state.foods.map(cardTemplate).join("");
-  grid.querySelectorAll(".food-card").forEach((card) => {
-    const open = () => openModal(Number(card.dataset.foodId));
-    card.addEventListener("click", open);
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        open();
-      }
-    });
+  const fragment = document.createDocumentFragment();
+  state.foods.forEach((food, index) => {
+    fragment.appendChild(createFoodCard(food, index));
   });
+  grid.appendChild(fragment);
 }
 
-function renderBestMenu(foods) {
-  const best = [...foods].sort((a, b) => b.profit - a.profit)[0];
-  if (!best) return;
+function renderBestMenu(foods = []) {
+  const best = [...foods].sort((a, b) => numeric(b?.profit) - numeric(a?.profit))[0];
+  if (!best) {
+    setText("best-menu", "ยังไม่มีข้อมูลเมนู");
+    setText("best-menu-description", "ระบบยังไม่พบข้อมูลสำหรับวิเคราะห์กำไร");
+    return;
+  }
+
   setText("best-menu", best.name);
-  setText("best-menu-description", `เป็นเมนูที่มีกำไรต่อจานสูงสุด ${number.format(best.profit_margin_percent)}% จากข้อมูลปัจจุบัน`);
-  setText("best-cost", money.format(best.cost_price));
-  setText("best-sale", money.format(best.selling_price));
-  setText("best-profit", money.format(best.profit));
+  setText(
+    "best-menu-description",
+    `เมนูนี้มีกำไรต่อจานสูงสุดในข้อมูลปัจจุบัน โดยมีอัตรากำไร ${formatNumber(best.profit_margin_percent)}%`,
+  );
+  setText("best-cost", formatMoney(best.cost_price));
+  setText("best-sale", formatMoney(best.selling_price));
+  setText("best-profit", formatMoney(best.profit));
 }
 
-function drawProfitChart(foods) {
-  const canvas = document.getElementById("profit-chart");
+function drawProfitChart(foods = []) {
+  const canvas = getElement("profit-chart");
   const container = canvas.parentElement;
+  const width = Math.max(container.clientWidth, 1);
+  const height = Math.max(container.clientHeight, 1);
   const ratio = window.devicePixelRatio || 1;
-  const width = container.clientWidth;
-  const height = container.clientHeight;
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
+  canvas.width = Math.floor(width * ratio);
+  canvas.height = Math.floor(height * ratio);
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+
   const ctx = canvas.getContext("2d");
-  ctx.scale(ratio, ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, width, height);
 
-  const top = [...foods].sort((a, b) => b.profit - a.profit).slice(0, 6);
-  if (!top.length) return;
+  const topFoods = [...foods].sort((a, b) => numeric(b?.profit) - numeric(a?.profit)).slice(0, 6);
+  if (!topFoods.length) return;
 
-  const max = Math.max(...top.map((item) => item.profit));
-  const left = 124;
-  const right = 46;
-  const topPad = 10;
-  const rowHeight = (height - 20) / top.length;
-  ctx.font = "12px Tahoma";
+  const maxProfit = Math.max(...topFoods.map((food) => numeric(food?.profit)), 1);
+  const labelWidth = Math.min(Math.max(width * 0.34, 94), 160);
+  const valueWidth = width < 430 ? 0 : 72;
+  const rowHeight = height / topFoods.length;
+
+  ctx.font = '400 12px "Kanit", sans-serif';
   ctx.textBaseline = "middle";
 
-  top.forEach((item, index) => {
-    const y = topPad + index * rowHeight + rowHeight / 2;
-    const barWidth = ((width - left - right) * item.profit) / max;
+  topFoods.forEach((food, index) => {
+    const y = index * rowHeight + rowHeight / 2;
+    const barStart = labelWidth;
+    const barWidth = Math.max(width - labelWidth - valueWidth - 12, 24);
+    const actualWidth = Math.max((barWidth * numeric(food?.profit)) / maxProfit, 8);
+    const label = truncateText(ctx, safeText(food?.name), labelWidth - 8);
 
-    ctx.fillStyle = "#72645f";
-    const label = item.name.length > 17 ? `${item.name.slice(0, 16)}…` : item.name;
+    ctx.fillStyle = "#6f615c";
     ctx.fillText(label, 0, y);
 
-    const gradient = ctx.createLinearGradient(left, 0, left + barWidth, 0);
-    gradient.addColorStop(0, "#f47621");
-    gradient.addColorStop(1, "#d9232e");
-    ctx.fillStyle = "#f6ebe4";
-    roundRect(ctx, left, y - 8, width - left - right, 16, 8);
-    ctx.fill();
-    ctx.fillStyle = gradient;
-    roundRect(ctx, left, y - 8, Math.max(barWidth, 12), 16, 8);
+    ctx.fillStyle = "#f3e4d8";
+    roundRect(ctx, barStart, y - 8, barWidth, 16, 8);
     ctx.fill();
 
-    ctx.fillStyle = "#2c1e1a";
-    ctx.font = "bold 11px Tahoma";
-    ctx.fillText(`${number.format(item.profit)} ฿`, width - right + 5, y);
-    ctx.font = "12px Tahoma";
+    const gradient = ctx.createLinearGradient(barStart, 0, barStart + actualWidth, 0);
+    gradient.addColorStop(0, "#e78135");
+    gradient.addColorStop(1, "#b73a27");
+    ctx.fillStyle = gradient;
+    roundRect(ctx, barStart, y - 8, actualWidth, 16, 8);
+    ctx.fill();
+
+    if (valueWidth) {
+      ctx.fillStyle = "#211815";
+      ctx.font = '600 11px "Kanit", sans-serif';
+      ctx.fillText(formatMoney(food?.profit).replace("฿", ""), barStart + barWidth + 8, y);
+      ctx.font = '400 12px "Kanit", sans-serif';
+    }
   });
+}
+
+function truncateText(ctx, text, maxWidth) {
+  if (ctx.measureText(text).width <= maxWidth) return text;
+  let output = text;
+  while (output.length > 1 && ctx.measureText(`${output}...`).width > maxWidth) {
+    output = output.slice(0, -1);
+  }
+  return `${output}...`;
 }
 
 function roundRect(ctx, x, y, width, height, radius) {
@@ -179,41 +258,71 @@ function roundRect(ctx, x, y, width, height, radius) {
 }
 
 function openModal(id) {
-  const food = state.data.foods.find((item) => item.id === id);
+  const food = state.data?.foods?.find((item) => numeric(item?.id) === id);
   if (!food) return;
 
-  setText("modal-icon", foodIcon(food));
+  const ingredients = Array.isArray(food?.recipe?.ingredients) ? food.recipe.ingredients : [];
   setText("modal-category", food.category);
   setText("modal-name", food.name);
-  setText("modal-recipe-name", food.recipe.name);
-  setText("modal-cost", money.format(food.cost_price));
-  setText("modal-price", money.format(food.selling_price));
-  setText("modal-profit", money.format(food.profit));
-  setText("modal-margin", `${number.format(food.profit_margin_percent)}%`);
-  setText("ingredient-count", `${food.recipe.ingredients.length} รายการ`);
-  document.getElementById("modal-margin-bar").style.width = `${Math.min(food.profit_margin_percent, 100)}%`;
+  setText("modal-recipe-name", food.recipe?.name);
+  setText("modal-cost", formatMoney(food.cost_price));
+  setText("modal-price", formatMoney(food.selling_price));
+  setText("modal-profit", formatMoney(food.profit));
+  setText("modal-margin", `${formatNumber(food.profit_margin_percent)}%`);
+  setText("ingredient-count", `${formatNumber(ingredients.length)} รายการ`);
+  getElement("modal-margin-bar").style.width = `${Math.max(0, Math.min(numeric(food.profit_margin_percent), 100))}%`;
 
-  document.getElementById("ingredient-table").innerHTML = food.recipe.ingredients.map((item) => `
-    <tr>
-      <td><strong>${item.name}</strong></td>
-      <td>${number.format(item.quantity_used)} ${item.unit}</td>
-      <td>${money.format(item.purchase_price)} / ${number.format(item.purchase_quantity)} ${item.unit}</td>
-      <td>${money.format(item.cost)}</td>
-    </tr>`).join("");
+  const tbody = getElement("ingredient-table");
+  tbody.replaceChildren();
+  const fragment = document.createDocumentFragment();
+  ingredients.forEach((item) => {
+    const row = document.createElement("tr");
+    const nameCell = document.createElement("td");
+    const name = createNode("strong", "", item?.name);
+    nameCell.appendChild(name);
+    row.append(
+      nameCell,
+      createNode("td", "", `${formatNumber(item?.quantity_used)} ${safeText(item?.unit, "")}`),
+      createNode("td", "", `${formatMoney(item?.purchase_price)} / ${formatNumber(item?.purchase_quantity)} ${safeText(item?.unit, "")}`),
+      createNode("td", "", formatMoney(item?.cost)),
+    );
+    fragment.appendChild(row);
+  });
+  tbody.appendChild(fragment);
 
-  const modal = document.getElementById("food-modal");
-  if (typeof modal.showModal === "function") modal.showModal();
+  const modal = getElement("food-modal");
+  document.body.classList.add("modal-open");
+  if (typeof modal.showModal === "function") {
+    modal.showModal();
+  } else {
+    modal.setAttribute("open", "");
+  }
 }
 
 function closeModal() {
-  const modal = document.getElementById("food-modal");
+  const modal = getElement("food-modal");
   if (modal.open) modal.close();
+  document.body.classList.remove("modal-open");
+}
+
+function showError(error) {
+  const grid = getElement("menu-grid");
+  grid.replaceChildren();
+
+  const errorCard = createNode("div", "error-card");
+  errorCard.append(
+    createNode("h3", "", "ไม่สามารถโหลดข้อมูลได้"),
+    createNode("p", "", safeText(error?.message, "เกิดข้อผิดพลาดระหว่างโหลดข้อมูล")),
+    createNode("p", "", "ตรวจสอบไฟล์ data/menu.json และลองรีเฟรชหน้าเว็บอีกครั้ง"),
+  );
+  grid.appendChild(errorCard);
 }
 
 async function initialize() {
   try {
     const response = await fetch("/api/data", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
     const data = await response.json();
     if (data.error) throw new Error(data.error);
 
@@ -225,22 +334,27 @@ async function initialize() {
     drawProfitChart(data.foods);
   } catch (error) {
     console.error(error);
-    document.getElementById("menu-grid").innerHTML = `
-      <div class="error-card"><h3>ไม่สามารถโหลดข้อมูลได้</h3><p>${error.message}</p><p>ตรวจสอบไฟล์ data/menu.json แล้วรีเฟรชหน้าเว็บ</p></div>`;
+    showError(error);
   } finally {
-    document.getElementById("loading").classList.add("hidden");
+    getElement("loading").classList.add("hidden");
   }
 }
 
-["search-input", "category-filter", "sort-select"].forEach((id) => {
-  document.getElementById(id).addEventListener(id === "search-input" ? "input" : "change", renderCards);
-});
+function bindEvents() {
+  getElement("search-input").addEventListener("input", renderCards);
+  getElement("category-filter").addEventListener("change", renderCards);
+  getElement("sort-select").addEventListener("change", renderCards);
+  getElement("modal-close").addEventListener("click", closeModal);
+  getElement("food-modal").addEventListener("click", (event) => {
+    if (event.target === event.currentTarget) closeModal();
+  });
+  getElement("food-modal").addEventListener("close", () => {
+    document.body.classList.remove("modal-open");
+  });
+  window.addEventListener("resize", () => {
+    if (state.data) drawProfitChart(state.data.foods);
+  });
+}
 
-document.getElementById("modal-close").addEventListener("click", closeModal);
-document.getElementById("food-modal").addEventListener("click", (event) => {
-  if (event.target === event.currentTarget) closeModal();
-});
-window.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
-window.addEventListener("resize", () => { if (state.data) drawProfitChart(state.data.foods); });
-
+bindEvents();
 initialize();

@@ -3,162 +3,213 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="หน้าเว็บแสดงรายการอาหาร สูตร วัตถุดิบ ต้นทุน ราคาขาย และกำไร">
+  <meta name="description" content="Dashboard สำหรับดูรายการอาหาร สูตร วัตถุดิบ ต้นทุน ราคาขาย และกำไร">
   <title>Food Cost Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <div class="page-orb orb-one"></div>
-  <div class="page-orb orb-two"></div>
-
-  <header class="hero">
-    <nav class="navbar shell">
-      <a class="brand" href="#top" aria-label="Food Lab home">
-        <span class="brand-mark">FL</span>
+  <header class="app-header" id="top">
+    <nav class="topbar shell" aria-label="เมนูหลัก">
+      <a class="brand" href="#top" aria-label="กลับไปด้านบน">
+        <span class="brand-mark">FC</span>
         <span>
-          <strong>FOOD LAB</strong>
-          <small>Recipe &amp; Cost Dashboard</small>
+          <strong>Food Cost</strong>
+          <small>Recipe Dashboard</small>
         </span>
       </a>
-      <div class="live-pill"><span></span> อ่านข้อมูลจาก menu.json</div>
+      <a class="skip-link" href="#menu-section">ไปยังรายการอาหาร</a>
     </nav>
 
-    <div id="top" class="hero-content shell">
+    <div class="hero shell">
       <div class="hero-copy">
-        <p class="eyebrow">PYTHON OOP PROJECT</p>
-        <h1>ระบบจัดการสูตรอาหาร<br><span>ต้นทุน ราคาขาย และกำไร</span></h1>
-        <p class="hero-description">
-          แสดงข้อมูลจากคลาส Food, Recipe และ Ingredient แบบอัตโนมัติ
-          พร้อมค้นหา กรองหมวดหมู่ และดูรายละเอียดวัตถุดิบต่อจาน
+        <p class="eyebrow">Python OOP Dashboard</p>
+        <h1>ระบบจัดการสูตรอาหารและต้นทุน</h1>
+        <p>
+          ดูข้อมูลเมนูจากระบบเดิม พร้อมสรุปต้นทุน ราคาขาย กำไร และรายละเอียดวัตถุดิบต่อจาน
+          ในรูปแบบ Dashboard ที่อ่านง่ายบนทุกขนาดหน้าจอ
         </p>
-        <a class="primary-button" href="#menu-section">ดูรายการอาหาร <span>↓</span></a>
       </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="plate">
-          <div class="plate-food">🍛</div>
-          <span class="steam steam-one">〰</span>
-          <span class="steam steam-two">〰</span>
-          <span class="steam steam-three">〰</span>
-        </div>
-        <div class="floating-tag tag-cost">ต้นทุน<br><strong id="hero-cost">—</strong></div>
-        <div class="floating-tag tag-profit">กำไรเฉลี่ย<br><strong id="hero-profit">—</strong></div>
+      <div class="hero-card" aria-label="ข้อมูลการโหลด">
+        <span>แหล่งข้อมูล</span>
+        <strong>API /api/data</strong>
+        <small>อ่านจาก data/menu.json ผ่าน Python OOP</small>
       </div>
     </div>
   </header>
 
   <main class="shell main-content">
-    <section class="summary-grid" aria-label="สรุปข้อมูล">
-      <article class="summary-card summary-card-red">
-        <span class="summary-icon">🍽️</span>
-        <div><p>จำนวนเมนู</p><strong id="menu-count">—</strong><small>เมนูทั้งหมด</small></div>
+    <section class="summary-grid" aria-label="ข้อมูลสรุป">
+      <article class="summary-card summary-card--accent">
+        <span class="summary-label">จำนวนเมนู</span>
+        <strong id="menu-count">-</strong>
+        <small>เมนูทั้งหมดในระบบ</small>
       </article>
       <article class="summary-card">
-        <span class="summary-icon">🧾</span>
-        <div><p>ต้นทุนเฉลี่ย</p><strong id="average-cost">—</strong><small>ต่อหนึ่งจาน</small></div>
+        <span class="summary-label">ต้นทุนเฉลี่ย</span>
+        <strong id="average-cost">-</strong>
+        <small>ต่อหนึ่งจาน</small>
       </article>
       <article class="summary-card">
-        <span class="summary-icon">🏷️</span>
-        <div><p>ราคาขายเฉลี่ย</p><strong id="average-sales">—</strong><small>ต่อหนึ่งจาน</small></div>
+        <span class="summary-label">ราคาขายเฉลี่ย</span>
+        <strong id="average-sales">-</strong>
+        <small>ต่อหนึ่งจาน</small>
       </article>
       <article class="summary-card">
-        <span class="summary-icon">📈</span>
-        <div><p>กำไรรวม</p><strong id="total-profit">—</strong><small>จากทุกเมนู</small></div>
+        <span class="summary-label">กำไรรวม</span>
+        <strong id="total-profit">-</strong>
+        <small>จากทุกเมนู</small>
       </article>
     </section>
 
-    <section class="insight-grid">
+    <section class="insight-grid" aria-label="ข้อมูลวิเคราะห์">
       <article class="panel chart-panel">
-        <div class="section-heading compact">
-          <div><p class="eyebrow dark">PROFIT INSIGHT</p><h2>เมนูกำไรสูงสุด</h2></div>
-          <span class="panel-note">Top 6</span>
+        <div class="section-title section-title--compact">
+          <div>
+            <p class="eyebrow eyebrow--dark">Profit Insight</p>
+            <h2>เมนูกำไรสูงสุด</h2>
+          </div>
+          <span class="chip">Top 6</span>
         </div>
-        <div class="chart-wrap"><canvas id="profit-chart" aria-label="กราฟกำไรต่อจาน"></canvas></div>
+        <div class="chart-wrap">
+          <canvas id="profit-chart" aria-label="กราฟกำไรต่อจาน"></canvas>
+        </div>
       </article>
 
       <article class="panel highlight-panel">
-        <p class="eyebrow dark">SMART SUMMARY</p>
-        <h2 id="best-menu">กำลังโหลด...</h2>
-        <p id="best-menu-description">ระบบกำลังวิเคราะห์เมนูจากข้อมูล JSON</p>
-        <div class="highlight-numbers">
-          <div><span>ต้นทุน</span><strong id="best-cost">—</strong></div>
-          <div><span>ราคาขาย</span><strong id="best-sale">—</strong></div>
-          <div><span>กำไร</span><strong id="best-profit">—</strong></div>
+        <p class="eyebrow">Smart Summary</p>
+        <h2 id="best-menu">กำลังโหลดข้อมูล</h2>
+        <p id="best-menu-description">ระบบกำลังวิเคราะห์เมนูที่มีกำไรต่อจานสูงสุด</p>
+        <div class="highlight-metrics">
+          <div>
+            <span>ต้นทุน</span>
+            <strong id="best-cost">-</strong>
+          </div>
+          <div>
+            <span>ราคาขาย</span>
+            <strong id="best-sale">-</strong>
+          </div>
+          <div>
+            <span>กำไร</span>
+            <strong id="best-profit">-</strong>
+          </div>
         </div>
       </article>
     </section>
 
-    <section id="menu-section" class="menu-section">
-      <div class="section-heading">
+    <section id="menu-section" class="menu-section" aria-labelledby="menu-heading">
+      <div class="section-title">
         <div>
-          <p class="eyebrow dark">OUR MENU DATABASE</p>
-          <h2>รายการอาหารทั้งหมด</h2>
-          <p>คลิกการ์ดเพื่อดูสูตร ปริมาณวัตถุดิบ และต้นทุนแบบละเอียด</p>
+          <p class="eyebrow eyebrow--dark">Menu Database</p>
+          <h2 id="menu-heading">รายการอาหารทั้งหมด</h2>
+          <p>ค้นหา กรอง เรียงลำดับ และเปิดดูรายละเอียดวัตถุดิบของแต่ละเมนู</p>
         </div>
-        <span id="result-count" class="result-count">— เมนู</span>
+        <span id="result-count" class="chip">- เมนู</span>
       </div>
 
-      <div class="toolbar panel">
-        <label class="search-box">
-          <span>⌕</span>
-          <input id="search-input" type="search" placeholder="ค้นหาชื่อเมนูหรือหมวดหมู่..." autocomplete="off">
+      <div class="toolbar panel" aria-label="ตัวกรองรายการอาหาร">
+        <label class="field field--search" for="search-input">
+          <span>ค้นหา</span>
+          <input id="search-input" type="search" placeholder="ชื่อเมนูหรือหมวดหมู่" autocomplete="off">
         </label>
-        <label class="select-box">
+        <label class="field" for="category-filter">
           <span>หมวดหมู่</span>
-          <select id="category-filter"><option value="all">ทั้งหมด</option></select>
+          <select id="category-filter">
+            <option value="all">ทั้งหมด</option>
+          </select>
         </label>
-        <label class="select-box">
+        <label class="field" for="sort-select">
           <span>เรียงตาม</span>
           <select id="sort-select">
             <option value="default">ลำดับเดิม</option>
-            <option value="profit-desc">กำไรมาก → น้อย</option>
-            <option value="price-asc">ราคาน้อย → มาก</option>
-            <option value="cost-asc">ต้นทุนน้อย → มาก</option>
+            <option value="profit-desc">กำไรมากไปน้อย</option>
+            <option value="price-asc">ราคาน้อยไปมาก</option>
+            <option value="cost-asc">ต้นทุนน้อยไปมาก</option>
             <option value="name">ชื่อเมนู ก-ฮ</option>
           </select>
         </label>
       </div>
 
       <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
-      <div id="empty-state" class="empty-state" hidden>
-        <span>🔎</span><h3>ไม่พบเมนูที่ค้นหา</h3><p>ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่อื่น</p>
+
+      <div id="empty-state" class="state-card" hidden>
+        <h3>ไม่พบเมนูที่ตรงกับเงื่อนไข</h3>
+        <p>ลองเปลี่ยนคำค้นหา หมวดหมู่ หรือการเรียงลำดับอีกครั้ง</p>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="app-footer">
     <div class="shell footer-content">
-      <div><strong>Food Recipe OOP</strong><p>Python standard library web application</p></div>
-      <p>ข้อมูลราคาตัวอย่างควรแก้ตามต้นทุนจริงของร้าน</p>
+      <div>
+        <strong>Food Recipe OOP</strong>
+        <p>Python Standard Library Web Application</p>
+      </div>
+      <p>ราคาวัตถุดิบเป็นข้อมูลตัวอย่าง ควรปรับให้ตรงกับต้นทุนจริงของร้าน</p>
     </div>
   </footer>
 
-  <dialog id="food-modal" class="food-modal">
-    <button id="modal-close" class="modal-close" aria-label="ปิดรายละเอียด">×</button>
-    <div class="modal-hero">
-      <div id="modal-icon" class="modal-icon">🍛</div>
-      <div><span id="modal-category" class="category-pill">หมวดหมู่</span><h2 id="modal-name">ชื่อเมนู</h2><p id="modal-recipe-name">ชื่อสูตร</p></div>
+  <dialog id="food-modal" class="food-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <span id="modal-category" class="category-pill">หมวดหมู่</span>
+        <h2 id="modal-name">ชื่อเมนู</h2>
+        <p id="modal-recipe-name">ชื่อสูตร</p>
+      </div>
+      <button id="modal-close" class="icon-button" type="button" aria-label="ปิดรายละเอียด">×</button>
     </div>
 
-    <div class="modal-metrics">
-      <div><span>ต้นทุน</span><strong id="modal-cost">—</strong></div>
-      <div><span>ราคาขาย</span><strong id="modal-price">—</strong></div>
-      <div class="profit-metric"><span>กำไร</span><strong id="modal-profit">—</strong></div>
-      <div><span>อัตรากำไร</span><strong id="modal-margin">—</strong></div>
-    </div>
+    <div class="modal-body">
+      <div class="modal-metrics">
+        <div>
+          <span>ต้นทุน</span>
+          <strong id="modal-cost">-</strong>
+        </div>
+        <div>
+          <span>ราคาขาย</span>
+          <strong id="modal-price">-</strong>
+        </div>
+        <div class="profit-metric">
+          <span>กำไร</span>
+          <strong id="modal-profit">-</strong>
+        </div>
+        <div>
+          <span>อัตรากำไร</span>
+          <strong id="modal-margin">-</strong>
+        </div>
+      </div>
 
-    <div class="margin-track"><span id="modal-margin-bar"></span></div>
+      <div class="margin-track" aria-hidden="true">
+        <span id="modal-margin-bar"></span>
+      </div>
 
-    <div class="ingredient-header"><h3>วัตถุดิบต่อ 1 จาน</h3><span id="ingredient-count">— รายการ</span></div>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>วัตถุดิบ</th><th>ปริมาณที่ใช้</th><th>ราคาซื้อ</th><th>ต้นทุนที่ใช้</th></tr></thead>
-        <tbody id="ingredient-table"></tbody>
-      </table>
+      <div class="ingredient-header">
+        <h3>วัตถุดิบต่อ 1 จาน</h3>
+        <span id="ingredient-count">- รายการ</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>วัตถุดิบ</th>
+              <th>ปริมาณที่ใช้</th>
+              <th>ราคาซื้อ</th>
+              <th>ต้นทุนที่ใช้</th>
+            </tr>
+          </thead>
+          <tbody id="ingredient-table"></tbody>
+        </table>
+      </div>
     </div>
   </dialog>
 
-  <div id="loading" class="loading-screen"><div class="loader">🍳</div><p>กำลังเตรียมข้อมูลอาหาร...</p></div>
+  <div id="loading" class="loading-screen" role="status" aria-live="polite">
+    <div class="loader" aria-hidden="true"></div>
+    <p>กำลังโหลดข้อมูลอาหาร...</p>
+  </div>
+
   <script src="/static/app.js"></script>
 </body>
 </html>
